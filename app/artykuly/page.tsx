@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { Search, ArrowLeft } from "lucide-react";
 import { articles, type ArticleCategory, CATEGORY_LABELS } from "@/lib/articles";
@@ -30,6 +30,18 @@ export default function ArticulyPage() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<"all" | ArticleCategory>("all");
   const [page, setPage] = useState(1);
+
+  // Tag links (/artykuly?q=Tag) and category chips (/artykuly?kategoria=raport)
+  // land here. Read them after mount instead of with useSearchParams, which
+  // would drop the article list from the prerendered HTML.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    const kategoria = params.get("kategoria");
+    if (q) setQuery(q);
+    const match = FILTERS.find((f) => f.value === kategoria);
+    if (match) setCategory(match.value);
+  }, []);
 
   const filtered = useMemo(() => {
     return articles.filter((a) => {
