@@ -27,6 +27,87 @@ export const CATEGORY_LABELS: Record<ArticleCategory, string> = {
 
 export const articles: Article[] = [
   {
+    slug: "szkolenie-mlodziezy-lech-conference-2026",
+    title: "Szkolenie młodzieży: Polska gubi zawodników, zanim zdąży ich wyszkolić",
+    excerpt:
+      "Prezes Lecha Poznań skrytykował na Lech Conference 2026 polskie szkolenie, także własne. Nasza teza: zanim akademie zaczną gonić Skandynawię, muszą wiedzieć, kogo tracą, za co oceniają trenera i według jakiego planu pracują.",
+    content: `
+## Samokrytyka ze strony lidera
+
+4 grudnia 2026 roku Piotr Rutkowski otworzył w Poznaniu 17. edycję Lech Conference. Przed blisko ośmiuset uczestnikami pokazał dane niewygodne również dla jego klubu.
+
+> Zarówno w Lechu, jak i w Polsce, szkolenie jest na średnim, powiedzmy, słabym poziomie. | Piotr Rutkowski, prezes Lecha Poznań, cytat za Meczyki.pl
+
+Łatwo sprowadzić to do kolejnej dyskusji o metodach treningu. Naszym zdaniem problem zaczyna się wcześniej. Akademia nie poprawi szkolenia, jeśli nie wie trzech rzeczy: kogo traci i dlaczego, z czego rozlicza trenera oraz co ma przetrwać jego odejście.
+
+## Efekt widać w najlepszych ligach
+
+Na jednej z pierwszych plansz Rutkowski pokazał efekt końcowy, czyli Polaków w pięciu czołowych ligach Europy. Uznał, że to zestawienie źle świadczy o szkoleniu, i nie wyłączył z tej oceny Lecha. Pytał też, dlaczego Skandynawowie szkolą lepiej od nas.
+
+{{wykres:top5}}
+
+Te liczby są jednak skutkiem decyzji sprzed wielu lat. Dzisiejsi dwunastolatkowie poprawią je albo nie dopiero za dekadę. Zarząd akademii potrzebuje więc wskaźników, które widać już w tym sezonie.
+
+## Teza pierwsza: dużą część zawodników tracimy przed seniorami
+
+Dla nas najważniejszy slajd konferencji pochodził od Szkoły Trenerów PZPN. W sezonie 2023/2024 w kategorii U12 uprawnionych było 40 638 zawodników i zawodniczek, a w U19 już tylko 13 010, czyli o 68% mniej. Największy spadek przypada między U14 a U15.
+
+{{wykres:odplyw}}
+
+Te dane trzeba czytać ostrożnie. Porównują różne roczniki w jednym sezonie, a nie śledzą tych samych dzieci, więc nie są dokładnym pomiarem rezygnacji. Kierunek jest mimo to czytelny.
+
+Paweł Grycmann, dyrektor Szkoły Trenerów PZPN, nie zrzucał winy na młodzież. Mówił, że problem leży także po stronie środowiska: presja i oczekiwania są tak duże, że młodzi wybierają coś innego. Dodał, że w części województw nie ma ligi juniorów starszych, bo brakuje chętnych do gry.
+
+Nie każde odejście to naturalna selekcja. Dopóki klub nie zapytał czternastolatka i jego rodziców o powód, nie wie, czy ktoś po prostu zmienił zainteresowania, czy zniechęcił się, bo dojrzewa później niż koledzy. Tempo dojrzewania da się sprawdzić wcześniej, na przykład [kalkulatorem dojrzałości biologicznej PHV](/kalkulator-phv).
+
+## Teza druga: trener oceniany po sobocie nie szkoli z myślą o seniorach
+
+Prezes Lecha przytoczył pytanie zagranicznych trenerów: dlaczego polskie drużyny grają tak bezpiecznie? Jako jedno z możliwych wyjaśnień wskazał częste zmiany trenerów, bo od kogoś, kto gra o wynik, trudno wymagać odwagi.
+
+{{wykres:trenerzy}}
+
+To dane o pierwszych zespołach. Ten sam mechanizm działa jednak w akademii, gdy po meczu młodzików pierwsze pytanie dotyczy wyniku. Grycmann zachęcał, by sprawdzić właśnie to: czy rozmowa po spotkaniu kręci się wokół tabeli, czy wokół realizacji założeń. Krytykował też oszczędzanie piętnastolatków na sobotni mecz kosztem intensywności, bo ich najważniejsze mecze przyjdą dopiero w seniorach.
+
+Pełnej zgody tu nie było. Według relacji Meczyków trenerzy Bragi przekonywali na tej samej konferencji, że drużyny młodzieżowe powinny trzymać rytm tygodnia znany z piłki seniorskiej. Spór o mikrocykl pozostaje otwarty. Naszym zdaniem rozstrzygać go powinien rozwój zawodnika, a nie miejsce w tabeli.
+
+## Teza trzecia: intensywność to decyzja klubu
+
+Zdaniem Rutkowskiego za tempo gry odpowiadają klub ze swoją filozofią i trenerzy ze swoim stylem. Slajd Lecha pokazuje, że w porównaniu z sześcioma innymi ligami Ekstraklasa pokonuje najkrótszy dystans w wysokim tempie, a przy tym jest najstarsza.
+
+{{wykres:intensywnosc}}
+
+Joop Oosterveld, trener rezerw Lecha, nie ograniczał intensywności do biegania. Wyróżnił fizyczną, techniczną, poznawczą i personalną. W swoim zespole opiera pracę na indywidualnych planach rozwoju i wsparciu mentorów, a z dwóch równych zawodników stawia na młodszego.
+
+Rutkowski ocenił również, że kluby Ekstraklasy wciąż nie wiedzą, jakie mają DNA, i brakuje im długofalowych planów. Przyznał, że Lech zaczął szukać trenerów do akademii za granicą, choć wolałby rozwijać polskich. Grycmann podał przykład Norwegii, gdzie układanie budżetu federacji zaczyna się od edukacji.
+
+## Co akademia może zrobić w tym sezonie
+
+Nie trzeba budżetu Lecha, żeby zacząć.
+
+- Policzcie odejścia osobno dla każdego rocznika i zapiszcie powód każdego z nich.
+- Dwa razy w sezonie zapytajcie anonimowo zawodników i rodziców o presję, czas gry i relację z trenerem.
+- Odwróćcie kolejność rozmowy po meczu: najpierw założenia i rozwój zawodników, na końcu wynik.
+- Spiszcie na jednej stronie, jak chcecie grać i kogo chcecie wychować. Ten dokument ma przetrwać zmianę trenera.
+- Wpiszcie edukację trenerów do budżetu jako osobną pozycję.
+
+Na początek sprawdźcie, które z tych procesów już u Was działają: [Self-Audit dla klubów i akademii](/self-assessment/football).
+
+## Źródła
+
+[Meczyki.pl, Szymon Janczyk: relacja z Lech Conference, 8 grudnia 2026](https://www.meczyki.pl/newsy/plus/prezes-lecha-poznan-zaskoczyl-surowa-ocena-jest-zle-to-bardzo-martwiace/319985)
+
+[Lech Poznań: podsumowanie 17. Lech Conference, 4 grudnia 2026](https://www.lechpoznan.pl/aktualnosci,2,cenne-doswiadczenie-dla-trenerow-lech-conference-za-nami,48636.html)
+    `,
+    category: "artykul",
+    tags: ["Szkolenie młodzieży", "Akademie", "Piłka nożna", "Retencja"],
+    author: "Zespół Sport Space Pro",
+    authorRole: "Dział Badań",
+    publishedAt: "2026-12-08",
+    readTime: 5,
+    featured: true,
+    coverGradient: "from-navy-900 to-blue-700",
+  },
+  {
     slug: "brief-sponsoringowy-dla-marki-wzor",
     title: "Brief sponsoringowy dla marki: jak kupić sponsoring sportowy, a nie logo na koszulce",
     excerpt:

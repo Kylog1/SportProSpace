@@ -10,6 +10,7 @@ import {
   CATEGORY_LABELS,
 } from "@/lib/articles";
 import { ArticleCard } from "@/components/blog/ArticleCard";
+import { ArticleChart } from "@/components/blog/ArticleCharts";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -52,6 +53,63 @@ function renderParagraph(line: string, key: number) {
       {after}
     </p>
   );
+}
+
+const CHART_RE = /^\{\{wykres:([a-z0-9-]+)\}\}$/;
+
+// Line-based body format: `## `, `### `, `- ` lists, `> quote | author`,
+// `{{wykres:id}}` and plain paragraphs.
+function renderBody(content: string) {
+  const blocks: React.ReactNode[] = [];
+  let items: string[] = [];
+
+  const flushList = (key: number) => {
+    if (items.length === 0) return;
+    blocks.push(
+      <ul key={`ul-${key}`}>
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    );
+    items = [];
+  };
+
+  content
+    .trim()
+    .split("\n")
+    .forEach((line, i) => {
+      if (line.startsWith("- ")) {
+        items.push(line.slice(2));
+        return;
+      }
+      flushList(i);
+
+      const chart = line.match(CHART_RE);
+      if (chart) blocks.push(<ArticleChart key={i} id={chart[1]} />);
+      else if (line.startsWith("## "))
+        blocks.push(<h2 key={i}>{line.slice(3)}</h2>);
+      else if (line.startsWith("### "))
+        blocks.push(<h3 key={i}>{line.slice(4)}</h3>);
+      else if (line.startsWith("> ")) {
+        const [quote, author] = line.slice(2).split(" | ");
+        blocks.push(
+          <figure key={i} className="my-8 border-y border-navy-100 py-6">
+            <blockquote className="text-balance text-[20px] font-semibold leading-snug text-navy-950">
+              „{quote}”
+            </blockquote>
+            {author && (
+              <figcaption className="mt-3 text-[13px] text-muted-foreground">
+                {author}
+              </figcaption>
+            )}
+          </figure>
+        );
+      } else if (line.trim() !== "") blocks.push(renderParagraph(line, i));
+    });
+
+  flushList(-1);
+  return blocks;
 }
 
 // Generate all static paths
@@ -262,23 +320,7 @@ export default function ArticlePage({ params }: Props) {
                       [&_ul]:mb-5 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5
                       [&_li]:text-[15.5px] [&_li]:text-navy-800"
                   >
-                    {article.content
-                      .trim()
-                      .split("\n")
-                      .map((line, i) => {
-                        if (line.startsWith("## "))
-                          return (
-                            <h2 key={i}>{line.replace("## ", "")}</h2>
-                          );
-                        if (line.startsWith("### "))
-                          return (
-                            <h3 key={i}>{line.replace("### ", "")}</h3>
-                          );
-                        if (line.startsWith("- "))
-                          return <li key={i}>{line.replace("- ", "")}</li>;
-                        if (line.trim() === "") return null;
-                        return renderParagraph(line, i);
-                      })}
+                    {renderBody(article.content)}
 
                     {/* PDF download CTA (bottom) */}
                     {article.pdfUrl && (
